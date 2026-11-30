@@ -1,0 +1,89 @@
+(kicad_sch
+  (version 20230121)
+  (generator eeschema)
+  (uuid 2a4750ec-01d8-4c8e-9c6c-10f7b7cdb262)
+  (paper "A3")
+  (title_block
+    (title "Drone Flight Controller (STM32H755ZIT6)")
+    (rev "A")
+    (company "Generated draft - review before fab"))
+  (lib_symbols)
+  (sheet
+    (at 25.4 30.48)
+    (size 38.1 20.32)
+    (fields_autoplaced)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0))
+    (uuid 20923b0b-7334-4a6b-9ca3-a33fc3e4bfc2)
+    (property "Sheetname" "Power"
+      (at 25.4 29.78 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom)))
+    (property "Sheetfile" "power.kicad_sch"
+      (at 25.4 51.38 0)
+      (effects (font (size 1.27 1.27)) (justify left top)))
+    (instances
+      (project "drone_fc" (path "/2a4750ec-01d8-4c8e-9c6c-10f7b7cdb262" (page "2")))))
+  (sheet
+    (at 76.2 30.48)
+    (size 38.1 20.32)
+    (fields_autoplaced)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0))
+    (uuid 9d6cdb9f-05b6-4ffd-a9ed-e3f7da309ab7)
+    (property "Sheetname" "USB"
+      (at 76.2 29.78 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom)))
+    (property "Sheetfile" "usb.kicad_sch"
+      (at 76.2 51.38 0)
+      (effects (font (size 1.27 1.27)) (justify left top)))
+    (instances
+      (project "drone_fc" (path "/2a4750ec-01d8-4c8e-9c6c-10f7b7cdb262" (page "3")))))
+  (sheet
+    (at 127 30.48)
+    (size 38.1 20.32)
+    (fields_autoplaced)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0))
+    (uuid 42e1970d-6516-488a-8e02-8aab3d5a21b4)
+    (property "Sheetname" "MCU"
+      (at 127 29.78 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom)))
+    (property "Sheetfile" "mcu.kicad_sch"
+      (at 127 51.38 0)
+      (effects (font (size 1.27 1.27)) (justify left top)))
+    (instances
+      (project "drone_fc" (path "/2a4750ec-01d8-4c8e-9c6c-10f7b7cdb262" (page "4")))))
+  (sheet
+    (at 177.8 30.48)
+    (size 38.1 20.32)
+    (fields_autoplaced)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0))
+    (uuid 8dcf7a67-8380-4a3f-9ee6-bb1f3a080551)
+    (property "Sheetname" "Sensors"
+      (at 177.8 29.78 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom)))
+    (property "Sheetfile" "sensors.kicad_sch"
+      (at 177.8 51.38 0)
+      (effects (font (size 1.27 1.27)) (justify left top)))
+    (instances
+      (project "drone_fc" (path "/2a4750ec-01d8-4c8e-9c6c-10f7b7cdb262" (page "5")))))
+  (sheet
+    (at 228.6 30.48)
+    (size 38.1 20.32)
+    (fields_autoplaced)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0))
+    (uuid 9682eef6-1bd5-4494-8baa-8efa05e8c02b)
+    (property "Sheetname" "Connectors"
+      (at 228.6 29.78 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom)))
+    (property "Sheetfile" "io.kicad_sch"
+      (at 228.6 51.38 0)
+      (effects (font (size 1.27 1.27)) (justify left top)))
+    (instances
+      (project "drone_fc" (path "/2a4750ec-01d8-4c8e-9c6c-10f7b7cdb262" (page "6")))))
+  (text "DESIGN NOTES (rev A draft)\n- MCU supply: LDO-only mode (RM0399 fig.22): VDDSMPS/VFBSMPS/VSSSMPS = GND, VLXSMPS open.\n  Firmware MUST call HAL_PWREx_ConfigSupply(PWR_LDO_SUPPLY) or the chip locks up (recover via BOOT0 button).\n- Power: PDB 5V (JST-XH) and USB VBUS are diode-ORed (SS34) onto +5V. USB alone is limited to ~500 mA (bench use).\n- Rails: +3V3 (AMS1117, MCU/CH340/translator), +3V3_RF (AMS1117, radio), +3V3_PER (XC6206, GPS + baro), +1V8_IMU (XC6206).\n- USB-C -> CH340C -> USART1 (PA9/PA10): debug console + STM32 UART bootloader (hold BOOT0, tap RESET).\n- IMU breakout runs at 1.8 V; TXS0108E shifts SPI1 + INT to 3.3 V.\n\nPIN MAP\nSPI1 IMU : PA5 SCK, PA6 MISO, PA7 MOSI, PC4 CS, PC5 INT\nSPI2 BARO: PB13 SCK, PB14 MISO, PB15 MOSI, PB12 CS, PD8 INT\nSPI4 RF  : PE2 SCK, PE5 MISO, PE6 MOSI, PE4 NSS, PF6 TXEN, PF7 RXEN, PF8 NRESET, PF9 BUSY, PF10 DIO1\nTIM4 ESC : PD12 M1, PD13 M2, PD14 M3, PD15 M4      ADC: PC0 ESC current, PC1 VBAT (10k/1k divider)\nUSART1 DBG (CH340): PA9 TX, PA10 RX     USART2 GPS: PD5 TX, PD6 RX\nSpare: USART6 PC6/PC7, UART7 PE8 TX/PE7 RX, I2C1 PB8/PB9, TIM1 PWM PE9/PE11/PE13/PE14\nLEDs PE0/PE1   SWD PA13/PA14, SWO PB3   HSE 8 MHz PH0/PH1\n"
+    (at 25.4 63.5 0)
+    (effects (font (size 1.27 1.27)) (justify left top)))
+  (sheet_instances (path "/" (page "1"))))
